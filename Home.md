@@ -740,4 +740,5 @@
 |&emsp;&emsp;price|价格|string||
 |&emsp;&emsp;money|支付金额|string||
 |&emsp;&emsp;currency|法币标识|string||
+|&emsp;&emsp;hashId |交易哈希|string||
 |&emsp;&emsp;result|结果 true成功 false失败|boolean||
