@@ -70,15 +70,27 @@
 
 ### 请求参数payType为BY_AMOUNT时,参数coinName和amount为必传,payType为BY_MONEY时currency和money为必传
 
+**请求参数**
 
 | 参数名称 | 参数说明 | 请求类型    | 是否必须 | 数据类型 |
 | -------- | -------- | ----- | -------- | -------- | 
 |&emsp;&emsp;amount|数量||false|string||
-|&emsp;&emsp;coinName|币种,可用值:BTC,ETH,TRX,USDT||false|string||
-|&emsp;&emsp;currency|法币||false|string||
+|&emsp;&emsp;coinName|币种,可用值:BTC,ETH,TRX,USDT||false|枚举CoinNameEnum||
+|&emsp;&emsp;currency|法币||false|枚举CurrencyCodeEnum||
 |&emsp;&emsp;money|金额||false|string||
 |&emsp;&emsp;payType|支付类型,可用值:BY_AMOUNT,BY_MONEY||true|枚举OrderTypeCodeEnum||
 
+**请求示例**:
+
+```javascript
+       BaseVo<CoinPriceResponse> baseVo = 
+      PaymentInfo.getCoinPrice("100","100",OrderTypeCodeEnum.BY_MONEY,CoinNameEnum.USDT,CurrencyCodeEnum.CNY);
+        if (baseVo.getCode() == 200) {
+            System.out.println("-------------------------" + baseVo.getData().toString());
+        }else {
+            System.out.println(baseVo.getCode() + "-------------------------" + baseVo.getMsg());
+        }
+```
 
 **响应参数**:
 
@@ -118,7 +130,7 @@
 
 ### orderNo,orderType,subject为必传,orderType为BY_AMOUNT,参数coinName和amount为必传,orderType为BY_MONEY,参数currency和money为必传,merchantUser为用户唯一识别,不传就是临时用户
 
-
+**请求参数**
 
 | 参数名称 | 参数说明 | 请求类型    | 是否必须 | 数据类型 | 
 | -------- | -------- | ----- | -------- | -------- | 
@@ -133,6 +145,18 @@
 |&emsp;&emsp;orderType|订单类型,可用值:BY_AMOUNT,BY_MONEY||true|枚举类型OrderTypeCodeEnum||
 |&emsp;&emsp;subject|商品标题||true|string||
 
+**请求示例**:
+
+```javascript
+        String orderNo = "SJDD" + String.valueOf(System.currentTimeMillis());
+        BaseVo<PayResponseData> baseVo = PaymentInfo.pay("","", CoinNameEnum.USDT, CurrencyCodeEnum.CNY, "17788888888", orderNo,
+                "我要买币的", "", "", OrderTypeCodeEnum.BY_AMOUNT);
+        if (baseVo.getCode() == 200) {
+            System.out.println("-------------------------" + baseVo.getData().toString());
+        }else {
+            System.out.println(baseVo.getCode() + "-------------------------" + baseVo.getMsg());
+        }
+```
 
 **响应状态**:
 
@@ -171,13 +195,20 @@
 
 ## 5.获取订单信息
 
-
+**请求参数**
 
 | 参数名称 | 参数说明 | 请求类型    | 是否必须 | 数据类型 | schema |
 | -------- | -------- | ----- | -------- | -------- | ------ |
 |&emsp;&emsp;orderCode|订单号【长度20到50】||true|string||
 
-
+**请求示例**
+```javascript
+        BaseVo<OrderInfoResponseData> baseVo = PaymentInfo.getOrderInfo("ZF202108031533160485277800");
+        if (baseVo.getCode() == 200) {
+            System.out.println("-------------------------" + baseVo.getData().toString());
+        }else {
+            System.out.println(baseVo.getCode() + "-------------------------" + baseVo.getMsg());
+        }
 **响应参数**:
 
 
@@ -281,6 +312,8 @@
 
 ### chainCoinCode可以不传,如需要传则是接口5返回的参数chainCoinCode
 
+**请求参数**
+
 
 | 参数名称 | 参数说明 | 请求类型    | 是否必须 | 数据类型 | 
 | -------- | -------- | ----- | -------- | -------- |
@@ -288,7 +321,16 @@
 |&emsp;&emsp;coinName|币种名称,可用值:BTC,ETH,TRX,USDT||true|枚举类型,CoinNameEnum||
 |&emsp;&emsp;orderCode|订单号【长度10到30】||true|string||
 
+**请求示例**
 
+```javascript
+        BaseVo<PaymentInfoResponseData> baseVo =  PaymentInfo.getPaymentInfo(CoinNameEnum.USDT,"0004" ,"ZF202107280739365664124421");
+        if (baseVo.getCode() == 200) {
+            System.out.println("-------------------------" + baseVo.getData().toString());
+        }else {
+            System.out.println(baseVo.getCode() + "-------------------------" + baseVo.getMsg());
+        }
+```
 
 **响应参数**:
 
@@ -353,6 +395,13 @@
 ## 7.取消
 
 
+**请求参数**:
+
+
+| 参数名称 | 参数说明 | 请求类型    | 是否必须 | 数据类型 |
+| -------- | -------- | ----- | -------- | -------- | 
+|&emsp;&emsp;orderCode|订单编号【长度10到50】||true|string|
+
 **请求示例**:
 
 
@@ -364,14 +413,6 @@
             System.out.println(baseVo.getCode() + "-------------------------" + baseVo.getMsg());
         }
 ```
-
-**请求参数**:
-
-
-| 参数名称 | 参数说明 | 请求类型    | 是否必须 | 数据类型 |
-| -------- | -------- | ----- | -------- | -------- | 
-|&emsp;&emsp;orderCode|订单编号【长度10到50】||true|string|
-
 **响应参数**:
 
 
@@ -608,3 +649,104 @@
 	"msg": ""
 }
 ```
+
+## 12.回调验证
+
+### 用户付款,用户提币和补单是有回调的,sdk提供一个方法来验证回调,需要传入接口的body体和header中的参数,header参数获取方法,回调类型以及对应参数请见下面
+
+**header中参数获取和使用示例**
+```java
+    @ApiOperation(value = "回调", notes = "回调")
+    @RequestMapping(value = "/payCallBack", method = RequestMethod.POST)
+    public Map<String, Object> payCallBack(HttpServletRequest request) {
+
+
+        String headString = request.getHeader("X-Merchant-sign");
+        String bodyString = HttpContextUtils.getBodyString(request);
+       
+
+        PaymentInfo.verifySignAndGetResult(headString, bodyString, new CallBackListener<PaymentCallBackResponse>() {
+            @Override
+            public void onFinish(PaymentCallBackResponse paymentCallBackResponse) {
+                System.out.println("充值回调:" + paymentCallBackResponse.toString());
+            }
+
+            @Override
+            public void onError(int i, String s) {
+                System.out.println("充值回调报错:" + "i = " + i + ",s = " + s);
+
+            }
+        }, new CallBackListener<UserWithdrawCallBackResponse>() {
+            @Override
+            public void onFinish(UserWithdrawCallBackResponse userWithdrawCallBackResponse) {
+                System.out.println("提币回调:" + userWithdrawCallBackResponse.toString());
+            }
+
+            @Override
+            public void onError(int i, String s) {
+                System.out.println("提币回调报错:" + "i = " + i + ",s = " + s);
+            }
+        }, new CallBackListener<MakeUpCallBackResponse>() {
+            @Override
+            public void onFinish(MakeUpCallBackResponse makeUpCallBackResponse) {
+                System.out.println("补单回调:" + makeUpCallBackResponse.toString());
+                System.out.println(LocalDateTime.now());
+            }
+
+            @Override
+            public void onError(int i, String s) {
+                System.out.println("补单回调报错:" + "i = " + i + ",s = " + s);
+            }
+        });
+
+        Map<String, Object> map = new HashMap<>();
+        map.put("code", 200);
+        map.put("message", "success");
+        return map;
+    }
+```
+
+**回调类型1:充值回调**
+
+| 参数名称 | 参数说明 | 类型 | 
+| -------- | -------- | ----- |
+|&emsp;&emsp;address|地址|string||
+|&emsp;&emsp;amountPaid|支付数量|string||
+|&emsp;&emsp;coinName|币种名称|string||
+|&emsp;&emsp;money|支付金额|string||
+|&emsp;&emsp;orderCode|支付订单号|string||
+|&emsp;&emsp;orderType|订单类型|string||
+|&emsp;&emsp;paymentStatus|支付状态 0未付款 1正常付款 2多付 3少付|integer(int32)||
+|&emsp;&emsp;price|价格|string||
+|&emsp;&emsp;protocolName|协议名称|string||
+|&emsp;&emsp; hashId |交易哈希|string||
+|&emsp;&emsp;result|结果 true成功 false失败|boolean||
+
+**回调类型2:补单回调**
+
+| 参数名称 | 参数说明 | 类型 | schema |
+| -------- | -------- | ----- |----- | 
+|&emsp;&emsp;orderCode|支付订单号|string||
+|&emsp;&emsp;orderType|订单类型|string||
+|&emsp;&emsp;coinName|币种名称|string||
+|&emsp;&emsp;protocolName|协议名称|string||
+|&emsp;&emsp;price|价格|string||
+|&emsp;&emsp;address|地址|string||
+|&emsp;&emsp;amountPaid|支付数量|string||
+|&emsp;&emsp;money|支付金额|string||
+|&emsp;&emsp;paymentStatus|支付状态 0未付款 1正常付款 2多付 3少付|integer(int32)||
+|&emsp;&emsp;result|结果 true成功 false失败|boolean||
+
+**回调类型3:提币回调**
+
+| 参数名称 | 参数说明 | 类型 | schema |
+| -------- | -------- | ----- |----- | 
+|&emsp;&emsp;orderCode|支付订单号|string||
+|&emsp;&emsp;orderType|订单类型|string||
+|&emsp;&emsp;coinName|币种名称|string||
+|&emsp;&emsp;address|地址|string||
+|&emsp;&emsp;amount|数量|string||
+|&emsp;&emsp;price|价格|string||
+|&emsp;&emsp;money|支付金额|string||
+|&emsp;&emsp;currency|法币标识|string||
+|&emsp;&emsp;result|结果 true成功 false失败|boolean||
