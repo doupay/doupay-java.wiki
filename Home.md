@@ -158,17 +158,6 @@
         }
 ```
 
-**响应状态**:
-
-
-| 状态码 | 说明 | schema |
-| -------- | -------- | ----- | 
-|200|OK|响应信息主体«OrderResp»|
-|201|Created||
-|401|Unauthorized||
-|403|Forbidden||
-|404|Not Found||
-
 
 **响应参数**:
 
@@ -201,6 +190,7 @@
 | -------- | -------- | ----- | -------- | -------- | ------ |
 |&emsp;&emsp;orderCode|订单号【长度20到50】||true|string||
 
+
 **请求示例**
 ```javascript
         BaseVo<OrderInfoResponseData> baseVo = PaymentInfo.getOrderInfo("ZF202108031533160485277800");
@@ -209,6 +199,7 @@
         }else {
             System.out.println(baseVo.getCode() + "-------------------------" + baseVo.getMsg());
         }
+```
 **响应参数**:
 
 
@@ -551,7 +542,7 @@
 ## 10.提币
 
 
-### 当orderType为BY_AMOUNT时amount为必传参数,当orderType为BY_MONEY时money为必传参数
+### 当orderType为BY_AMOUNT时amount为必传参数,当orderType为BY_MONEY时money和currency为必传参数
 
 **请求参数**:
 
