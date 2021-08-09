@@ -95,8 +95,8 @@
 **响应参数**:
 
 
-| 参数名称 | 参数说明 | 类型 | schema |
-| -------- | -------- | ----- |----- | 
+| 参数名称 | 参数说明 | 类型 |
+| -------- | -------- | ----- |
 |code|返回标记：成功标记=200，失败标记=500|integer(int32)|integer(int32)|
 |data|数据|CoinPriceResp|CoinPriceResp|
 |&emsp;&emsp;amount|数量|string||
@@ -186,8 +186,8 @@
 
 **请求参数**
 
-| 参数名称 | 参数说明 | 请求类型    | 是否必须 | 数据类型 | schema |
-| -------- | -------- | ----- | -------- | -------- | ------ |
+| 参数名称 | 参数说明 | 请求类型    | 是否必须 | 数据类型 | 
+| -------- | -------- | ----- | -------- | -------- |
 |&emsp;&emsp;orderCode|订单号【长度20到50】||true|string||
 
 
@@ -203,10 +203,9 @@
 **响应参数**:
 
 
-| 参数名称 | 参数说明 | 类型 | schema |
-| -------- | -------- | ----- |----- | 
-|code|返回标记：成功标记=200，失败标记=500|integer(int32)|integer(int32)|
-|data|数据|OrderInfoResp|OrderInfoResp|
+| 参数名称 | 参数说明 | 类型 | 
+| -------- | -------- | ----- |
+|code|返回标记：成功标记=200，失败标记=500|integer(int32)|
 |&emsp;&emsp;amount|订单数量|string||
 |&emsp;&emsp;amountPaid|支付数量|string||
 |&emsp;&emsp;amountRefunded|已退数量|string||
