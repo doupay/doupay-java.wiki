@@ -65,26 +65,20 @@
 
 
 
-## 3.获取币种价格
+## 3.获取币种汇率
 
-
-### 请求参数payType为BY_AMOUNT时,参数coinName和amount为必传,payType为BY_MONEY时currency和money为必传
 
 **请求参数**
 
 | 参数名称 | 参数说明 | 请求类型    | 是否必须 | 数据类型 |
 | -------- | -------- | ----- | -------- | -------- | 
-|&emsp;&emsp;amount|数量||false|string||
 |&emsp;&emsp;coinName|币种,可用值:BTC,ETH,TRX,USDT||false|枚举CoinNameEnum||
 |&emsp;&emsp;currency|法币||false|枚举CurrencyCodeEnum||
-|&emsp;&emsp;money|金额||false|string||
-|&emsp;&emsp;payType|支付类型,可用值:BY_AMOUNT,BY_MONEY||true|枚举OrderTypeCodeEnum||
 
 **请求示例**:
 
 ```javascript
-       BaseVo<CoinPriceResponse> baseVo = 
-      PaymentInfo.getCoinPrice("100","100",OrderTypeCodeEnum.BY_MONEY,CoinNameEnum.USDT,CurrencyCodeEnum.CNY);
+       BaseVo<CoinPriceResponse> baseVo = PaymentInfo.getCoinPrice(CoinNameEnum.USDT,CurrencyCodeEnum.CNY);
         if (baseVo.getCode() == 200) {
             System.out.println("-------------------------" + baseVo.getData().toString());
         }else {
@@ -97,15 +91,8 @@
 
 | 参数名称 | 参数说明 | 类型 |
 | -------- | -------- | ----- |
-|code|返回标记：成功标记=200，失败标记=500|integer(int32)|integer(int32)|
-|data|数据|CoinPriceResp|CoinPriceResp|
-|&emsp;&emsp;amount|数量|string||
-|&emsp;&emsp;coinName|币种,可用值:BTC,ETH,TRX,USDT|string||
-|&emsp;&emsp;currency|法币|string||
-|&emsp;&emsp;money|金额|string||
-|&emsp;&emsp;payType|支付类型,可用值:BY_AMOUNT,BY_MONEY|string||
 |&emsp;&emsp;price|价格|string||
-|msg|返回信息|string||
+
 
 
 **响应示例**:
