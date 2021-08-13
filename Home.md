@@ -525,10 +525,63 @@
 
 
 
-## 10.提币
+## 10.查询币种链信息
+
+**请求示例**:
 
 
-### 当orderType为BY_AMOUNT时amount为必传参数,当orderType为BY_MONEY时money和currency为必传参数
+```java
+       BaseVo<CoinChainCodeResp> baseVo = PaymentInfo.getCoinChainCodes(CoinNameEnum.USDT);
+        if (baseVo.getCode() == 200) {
+            System.out.println("-------------------------" + baseVo.getData().toString());
+        }else {
+            System.out.println(baseVo.getCode() + "-------------------------" + baseVo.getMsg());
+        }
+```
+
+
+**请求参数**:
+
+
+| 参数名称 | 参数说明 | 请求类型    | 是否必须 | 数据类型 | schema |
+| -------- | -------- | ----- | -------- | -------- | ------ |
+|&emsp;&emsp;coinName|币种名称,可用值:BTC,ETH,TRX,USDT||true|枚举CoinNameEnum||
+
+**响应参数**:
+
+| 参数名称 | 参数说明 | 类型 | schema |
+| -------- | -------- | ----- |----- | 
+|code|返回标记：成功标记=200，失败标记=500|integer(int32)|integer(int32)|
+|data|数据|array|ChainCoinsResp|
+|&emsp;&emsp;chainCoinCode|链币种代码|string||
+|&emsp;&emsp;chainCoinName|链币种名称|string||
+|&emsp;&emsp;protocolCode|协议代码|string||
+|&emsp;&emsp;protocolName|协议名称|string||
+|msg|返回信息|string||
+
+
+**响应示例**:
+```javascript
+{
+	"code": 0,
+	"data": [
+		{
+			"chainCoinCode": "",
+			"chainCoinName": "",
+			"protocolCode": "",
+			"protocolName": ""
+		}
+	],
+	"msg": ""
+}
+```
+
+
+
+## 11.提币
+
+
+### 当orderType为BY_AMOUNT时amount为必传参数,当orderType为BY_MONEY时money和currency为必传参数,参数protocolName为接口10返回的参数协议名称
 
 **请求参数**:
 
@@ -541,15 +594,16 @@
 |&emsp;&emsp;currency|法币||false|枚举CurrencyCodeEnum||
 |&emsp;&emsp;merchantUser|商家用户【长度10到20之间】||true|string||
 |&emsp;&emsp;money|金额||false|string||
+|&emsp;&emsp;protocolName|协议名称||true|string||
 |&emsp;&emsp;orderNo|订单号【长度10到30】||true|string||
 |&emsp;&emsp;orderType|订单类型,可用值:BY_AMOUNT,BY_MONEY||true|枚举OrderTypeCodeEnum||
 
 **请求示例**:
 
 
-```javascript
+```java
         String orderNo = "SHYH" + String.valueOf(System.currentTimeMillis());
-        BaseVo<WithdrawResponse> baseVo = PaymentInfo.withdraw("TEQrvHyU54YibVHMGb7475n8y3mXBofaaR", "5", CoinNameEnum.USDT, orderNo, orderNo,"500",OrderTypeCodeEnum.BY_MONEY,CurrencyCodeEnum.CNY);
+        BaseVo<WithdrawResponse> baseVo = PaymentInfo.withdraw("ERC20","0x5e725D789ab3552c6D0f60ee0057b5626629D4C5", "5", CoinNameEnum.USDT, orderNo, orderNo,"500",OrderTypeCodeEnum.BY_AMOUNT,CurrencyCodeEnum.CNY);
         if (baseVo.getCode() == 200) {
             System.out.println("-------------------------" + baseVo.getData().toString());
         }else {
@@ -582,7 +636,7 @@
 
 
 
-## 11.补单
+## 12.补单
 
 
 
@@ -627,7 +681,7 @@
 }
 ```
 
-## 12.回调验证
+## 13.回调验证
 
 ### 用户付款,用户提币和补单是有回调的,sdk提供一个方法来验证回调,需要传入接口的body体和header中的参数,header参数获取方法,回调类型以及对应参数请见下面
 
