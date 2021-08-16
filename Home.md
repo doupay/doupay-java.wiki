@@ -752,6 +752,8 @@
 |&emsp;&emsp;protocolName|协议名称|string||
 |&emsp;&emsp; hashId |交易哈希|string||
 |&emsp;&emsp;result|结果 true成功 false失败|boolean||
+|&emsp;&emsp; hashId |交易哈希|string||
+|&emsp;&emsp;orderNo|商户订单号|string||
 
 **回调类型2:补单回调**
 
@@ -766,7 +768,7 @@
 |&emsp;&emsp;amountPaid|支付数量|string||
 |&emsp;&emsp;money|支付金额|string||
 |&emsp;&emsp;paymentStatus|支付状态 0未付款 1正常付款 2多付 3少付|integer(int32)||
-|&emsp;&emsp;result|结果 true成功 false失败|boolean||
+|&emsp;&emsp;orderNo|商户订单号|string||
 
 **回调类型3:提币回调**
 
@@ -782,3 +784,5 @@
 |&emsp;&emsp;currency|法币标识|string||
 |&emsp;&emsp;hashId |交易哈希|string||
 |&emsp;&emsp;result|结果 true成功 false失败|boolean||
+|&emsp;&emsp;orderNo|商户订单号|string||
+
