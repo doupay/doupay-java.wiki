@@ -115,7 +115,7 @@
 
 ## 4.付款
 
-### orderNo,orderType,subject为必传,orderType为BY_AMOUNT,参数coinName和amount为必传,orderType为BY_MONEY,参数currency和money为必传,merchantUser为用户唯一识别,不传就是临时用户
+### orderNo,orderType,subject为必传,orderType为BY_AMOUNT,参数coinName和amount为必传,orderType为BY_MONEY,参数currency和money为必传,merchantUser为用户唯一识别,不传就是临时用户,返回参数orderInfoUrl是给接入我们h5页面的人用到的,其他人可以忽略
 
 **请求参数**
 
@@ -153,6 +153,7 @@
 | -------- | -------- | ----- |
 |code|返回标记：成功标记=200，失败标记=500|integer(int32)|integer(int32)|
 |&emsp;&emsp;orderCode|服务订单号|string||
+|&emsp;&emsp;orderInfoUrl|h5url|string||
 |msg|返回信息|string||
 
 
@@ -162,6 +163,7 @@
 	"code": 0,
 	"data": {
 		"orderCode": ""
+                "orderInfoUrl":""
 	},
 	"msg": ""
 }
